@@ -1,4 +1,16 @@
 package btvn.Ex3;
+/**
+ *id (int): Mã bệnh nhân.
+ * hospitalPayment (double): Số tiền viện phí
+ * kiểm tra số dư trước khi trừ, nếu deposit < payment thì chủ động ném lỗi
+ * Lấy Connection từ MyDB và tắt Auto-Commit
+ * Truy vấn deposit. Nếu không đủ tiền hoặc sai ID -> Throw Exception
+ * Update : Trừ tiền ví (PatientWallet), kiểm tra giường trống, cập nhật trạng thái ->Nếu bất kỳ lệnh nào trả về 0 dòng bị ảnh hưởng -> Throw Exception
+ * commit() nếu tất cả thành công; rollback() nếu rơi vào khối catch
+ * Giải phóng tài nguyên trong finally
+ */
+
+
 import btvn.MyDB;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
